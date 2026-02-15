@@ -52,6 +52,56 @@ def _load_opportunities():
 
 
 # ---------------------------------------------------------------------------
+# Health & Info endpoints (for IDE/monitoring tools)
+# ---------------------------------------------------------------------------
+
+@app.get("/api/health")
+def health_check():
+    """Health check endpoint for monitoring tools."""
+    return {
+        "status": "healthy",
+        "service": "Crypto Arbitrage Engine API",
+        "version": "1.0.0"
+    }
+
+
+@app.get("/api/model/info")
+def model_info(model: str = Query(""), dataset: str = Query("")):
+    """Model info endpoint (responds to IDE health checks)."""
+    return {
+        "model": model or "crypto-arbitrage",
+        "dataset": dataset or "arbitrage-opportunities",
+        "status": "operational",
+        "type": "arbitrage-detection"
+    }
+
+
+@app.get("/api/datasets")
+def list_datasets():
+    """List available datasets (responds to IDE health checks)."""
+    return {
+        "datasets": [
+            {
+                "name": "opportunities",
+                "type": "arbitrage-opportunities",
+                "count": 1000,
+                "description": "Detected arbitrage opportunities"
+            },
+            {
+                "name": "ml-metrics",
+                "type": "model-performance",
+                "description": "Machine learning model metrics"
+            },
+            {
+                "name": "portfolio-stats",
+                "type": "portfolio-statistics",
+                "description": "Portfolio performance statistics"
+            }
+        ]
+    }
+
+
+# ---------------------------------------------------------------------------
 # GET endpoints — serve data files
 # ---------------------------------------------------------------------------
 

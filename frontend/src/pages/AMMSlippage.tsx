@@ -117,7 +117,7 @@ export default function AMMSlippage() {
                   />
                   <ReferenceLine y={0} stroke="#555" />
                   {optimal.data?.optimal_trade_usd && (
-                    <ReferenceLine x={optimal.data.optimal_trade_usd} stroke={TEAL} strokeDasharray="4 4" label={{ value: "Optimal", fill: TEAL, fontSize: 10 }} />
+                    <ReferenceLine x={optimal.data.optimal_trade_usd} stroke={TEAL} strokeDasharray="4 4" />
                   )}
                   <Area type="monotone" dataKey="net_profit_usd" stroke={GREEN} fill={GREEN} fillOpacity={0.1} strokeWidth={2} name="Net Profit" />
                 </AreaChart>

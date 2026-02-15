@@ -21,28 +21,30 @@ import {
 const STATS_ITEMS: {
   label: string;
   key: string;
-  format: (v: number) => string;
+  format: (v: number | undefined) => string;
 }[] = [
   {
     label: "Opportunities Detected",
     key: "total_opportunities",
-    format: (v) => `${v.toLocaleString()}+`,
+    format: (v) => v !== undefined ? `${v.toLocaleString()}+` : "—",
   },
   {
     label: "ML Accuracy",
     key: "ml_accuracy",
-    format: (v) => `${(v * 100).toFixed(1)}%`,
+    format: (v) => v !== undefined ? `${(v * 100).toFixed(1)}%` : "—",
   },
   {
     label: "Updates / Second",
     key: "order_book_updates_per_second",
-    format: (v) => `${v}+`,
+    format: (v) => v !== undefined ? `${v}+` : "—",
   },
   {
     label: "Theoretical Profit",
     key: "total_theoretical_profit_usd",
     format: (v) =>
-      `$${v.toLocaleString(undefined, { maximumFractionDigits: 0 })}`,
+      v !== undefined
+        ? `$${v.toLocaleString(undefined, { maximumFractionDigits: 0 })}`
+        : "—",
   },
 ];
 
@@ -186,7 +188,7 @@ export default function Home() {
             className="bg-surface-alt border border-border rounded-xl px-5 py-5 text-center"
           >
             <p className="text-2xl md:text-3xl font-bold text-accent tabular-nums">
-              {s[key] !== undefined ? format(s[key]) : "—"}
+              {format(s[key])}
             </p>
             <p className="text-[11px] text-neutral-500 uppercase tracking-wider mt-1.5 font-medium">
               {label}
