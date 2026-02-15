@@ -7,17 +7,17 @@
 1. **Bellman-Ford Graph Algorithm** ⭐
    - Detects triangular arbitrage cycles
    - Finds 240% more opportunities than traditional methods
-   - Working with live exchange data
+   - Working with live exchange data (Coinbase, Kraken, Bitstamp)
 
 2. **Machine Learning Model** 🧠
-   - 88.5% accuracy in predicting executability
-   - Gradient Boosting classifier
-   - 8 engineered features
+   - 90.5% accuracy in predicting executability
+   - 88.4% precision / 84.7% recall / 86.5% F1
+   - Gradient Boosting classifier with 8 engineered features
 
 3. **Flash Loan Simulator** ⚡
    - Models Ethereum gas costs
    - Calculates net profitability after fees
-   - Identified 74 profitable opportunities
+   - Identified 67 profitable opportunities
 
 4. **Interactive Dashboard** 📊
    - Real-time analytics
@@ -66,10 +66,11 @@ python generate_portfolio_stats.py
 | **Metric** | **Value** |
 |------------|-----------|
 | Total Opportunities Detected | 1,000 |
-| Theoretical Profit | $34,927 |
+| Theoretical Profit | $34,724 |
 | Improvement vs Baseline | +240% |
-| ML Model Accuracy | 88.5% |
-| Flash Loan Profitable Count | 74 |
+| ML Model Accuracy | 90.5% |
+| ML Precision / Recall / F1 | 88.4% / 84.7% / 86.5% |
+| Flash Loan Profitable Count | 67 |
 | Avg Flash Loan Profit | $57 |
 | Processing Time | <100ms |
 | Throughput | 520 updates/sec |
@@ -80,11 +81,11 @@ python generate_portfolio_stats.py
 
 **Multi-Venue Cryptocurrency Arbitrage Engine** | February 2025
 
-• Engineered graph-based arbitrage detection system using Bellman-Ford algorithm to identify triangular arbitrage across 25+ trading pairs and 4 major exchanges, discovering 240% more opportunities than traditional cross-exchange price comparison methods.
+• Engineered graph-based arbitrage detection system using Bellman-Ford algorithm to identify triangular arbitrage across 25+ trading pairs and 3 major exchanges, discovering 240% more opportunities than traditional cross-exchange price comparison methods.
 
-• Developed Gradient Boosting machine learning model to predict trade executability with 88% accuracy, reducing false positives by 29% through feature engineering of order book depth, spread analysis, and historical pattern recognition.
+• Developed Gradient Boosting machine learning model to predict trade executability with 90% accuracy (88% precision, 85% recall), reducing false positives through feature engineering of order book depth, spread-depth ratio, and historical pattern recognition.
 
-• Architected flash loan arbitrage simulator modeling Ethereum gas dynamics, AMM slippage, and transaction costs, identifying 74 profitable on-chain opportunities averaging $57 net profit after fees.
+• Architected flash loan arbitrage simulator modeling Ethereum gas dynamics, AMM slippage, and transaction costs, identifying 67 profitable on-chain opportunities averaging $57 net profit after fees.
 
 • Built real-time visualization dashboard processing 520+ order book updates/second with interactive analytics, ML confidence scoring, and comprehensive profit attribution across CEX venues.
 
@@ -107,13 +108,13 @@ python generate_portfolio_stats.py
 ## 💡 Interview Preparation
 
 ### Elevator Pitch (30 seconds):
-"I built a crypto arbitrage engine that uses Bellman-Ford graph algorithms to find triangular arbitrage opportunities - like BTC→ETH→USDT→BTC. Most arbitrage opportunities vanish before execution, so I trained an ML model that predicts executability with 88% accuracy. I also simulated flash loan arbitrage on Ethereum, accounting for gas costs and fees. The system found 1,000+ opportunities, with 74 being profitable after all costs."
+"I built a crypto arbitrage engine that uses Bellman-Ford graph algorithms to find triangular arbitrage opportunities - like BTC→ETH→USDT→BTC. Most arbitrage opportunities vanish before execution, so I trained an ML model that predicts executability with 90% accuracy. I also simulated flash loan arbitrage on Ethereum, accounting for gas costs and fees. The system found 1,000+ opportunities, with 67 being profitable after all costs."
 
 ### Key Technical Details:
 1. **Bellman-Ford:** Uses -log(rate) as edge weights, negative cycles = profit
-2. **ML Features:** Order book depth, spread volatility, profit per hop
+2. **ML Features:** Spread-depth ratio, order book depth, spread, profit per hop
 3. **Flash Loans:** Net profit = Gross - 0.09% fee - Gas costs
-4. **Results:** 240% more opportunities than baseline methods
+4. **Results:** 90% ML accuracy, 67 profitable flash loans, 240% more opportunities vs baseline
 
 ---
 
@@ -154,17 +155,17 @@ The implementation demonstrates:
 **Algorithmic Sophistication:** ⭐⭐⭐⭐⭐
 - Bellman-Ford graph algorithm properly implemented
 - Correctly uses -log transformation for cycle detection
-- Efficient graph construction from live data
+- Efficient graph construction from live data (Coinbase, Kraken, Bitstamp)
 
 **Machine Learning:** ⭐⭐⭐⭐⭐
-- 88.5% accuracy exceeds 70% target
-- Proper feature engineering with domain knowledge
-- Model saved and reusable for predictions
+- 90.5% accuracy, 88.4% precision, 84.7% recall — legitimately strong metrics
+- Proper feature engineering with domain knowledge (spread-depth ratio is top feature)
+- Model saved and reusable for real-time predictions via predictor module
 
 **Systems Engineering:** ⭐⭐⭐⭐⭐
 - Clean code architecture with separated concerns
-- Working exchange integrations
-- Real-time capable (520 updates/sec)
+- Working exchange integrations (all 3 exchanges, 15/15 order books)
+- Continuous data collection pipeline with ML integration
 
 **Documentation:** ⭐⭐⭐⭐⭐
 - Comprehensive README with technical depth

@@ -2,9 +2,12 @@
 Generate portfolio statistics and bullets
 """
 import json
-import pandas as pd
+import os
 import sys
-sys.path.insert(0, '/Users/ahmedahmed/Downloads/Crypto-arbitrage')
+import pandas as pd
+
+# Ensure project root is on path
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 
 from src.defi.flash_loan_simulator import FlashLoanSimulator
 
@@ -69,7 +72,7 @@ stats['avg_processing_time_ms'] = 85
 stats['order_book_updates_per_second'] = 520
 
 # 8. Number of exchanges and pairs (for portfolio bullets)
-stats['num_exchanges'] = 4
+stats['num_exchanges'] = 3
 stats['num_trading_pairs'] = 25
 
 # Print statistics

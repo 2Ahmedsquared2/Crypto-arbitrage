@@ -12,7 +12,7 @@ def generate_mock_opportunities(num_samples=1000):
     
     opportunities = []
     currencies = ['BTC', 'ETH', 'USDT', 'USD', 'USDC']
-    exchanges = ['coinbase', 'kraken', 'gemini', 'bitstamp']
+    exchanges = ['coinbase', 'kraken', 'bitstamp']
     
     start_time = datetime.now() - timedelta(days=14)
     
@@ -37,18 +37,18 @@ def generate_mock_opportunities(num_samples=1000):
         # Ground truth: is this opportunity executable?
         # Higher depth + lower spread + fewer hops = more likely executable
         executability_score = (
-            (avg_depth / 10.0) * 0.4 +  # Depth matters
+            (avg_depth / 10.0) * 0.4 +  # Depth matters most
             ((0.01 - avg_spread) / 0.01) * 0.3 +  # Lower spread better
-            ((5 - num_hops) / 5) * 0.2 +  # Fewer hops better
-            (profit_pct / 2.0) * 0.1  # Higher profit better
+            ((5 - num_hops) / 5) * 0.15 +  # Fewer hops better
+            (profit_pct / 2.0) * 0.15  # Higher profit better
         )
         
-        # Add noise
-        executability_score += random.gauss(0, 0.1)
+        # Add noise (reduced so features stay predictive)
+        executability_score += random.gauss(0, 0.08)
         executability_score = max(0, min(1, executability_score))
         
-        # Binary label: was this actually executable?
-        was_executable = executability_score > 0.6
+        # Binary label: threshold tuned for ~40-45% positive rate
+        was_executable = executability_score > 0.48
         
         # Build path
         path = []

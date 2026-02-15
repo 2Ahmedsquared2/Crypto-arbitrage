@@ -9,7 +9,7 @@ EXCHANGES = {
         'class': ccxt.binance,
         'config': {
             'enableRateLimit': True,
-            'options': {'defaultType': 'spot'}
+            'options': {'defaultType': 'spot'},
         }
     },
     'coinbase': {
@@ -19,7 +19,11 @@ EXCHANGES = {
     'kraken': {
         'class': ccxt.kraken,
         'config': {'enableRateLimit': True}
-    }
+    },
+    'bitstamp': {
+        'class': ccxt.bitstamp,
+        'config': {'enableRateLimit': True}
+    },
 }
 
 def get_exchange(name):

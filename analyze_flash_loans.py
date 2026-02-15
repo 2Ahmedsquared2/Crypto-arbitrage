@@ -2,8 +2,11 @@
 Analyze flash loan profitability
 """
 import json
+import os
 import sys
-sys.path.insert(0, '/Users/ahmedahmed/Downloads/Crypto-arbitrage')
+
+# Ensure project root is on path
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 
 from src.defi.flash_loan_simulator import FlashLoanSimulator
 

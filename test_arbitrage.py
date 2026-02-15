@@ -9,7 +9,7 @@ print("=== Testing Bellman-Ford Arbitrage Detection ===")
 print()
 
 # Fetch data - use exchanges that work
-manager = OrderBookManager(['coinbase', 'kraken'])
+manager = OrderBookManager(['coinbase', 'kraken', 'bitstamp'])
 symbols = ['BTC/USDT', 'ETH/USDT', 'ETH/BTC', 'BTC/USD', 'ETH/USD']
 
 print("Fetching order books...")
@@ -37,7 +37,7 @@ if cycles:
     print("=== Top Arbitrage Opportunities ===")
     for i, cycle in enumerate(cycles[:10], 1):  # Show first 10
         profit_info = finder.calculate_cycle_profit(cycle)
-        if profit_info and profit_info['profit_pct'] > 0.001:  # >0.001% profit
+        if profit_info:  # show all detected cycles
             print(f"{i}. Cycle: {' → '.join(cycle)} → {cycle[0]}")
             print(f"   Profit: {profit_info['profit_pct']:.6f}%")
             print(f"   Path:")

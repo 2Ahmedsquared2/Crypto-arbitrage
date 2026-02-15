@@ -8,7 +8,7 @@ print("Testing exchange connections...")
 print()
 
 # Test basic connection
-exchanges = ['binance', 'coinbase', 'kraken']
+exchanges = ['coinbase', 'kraken', 'bitstamp']
 symbols = ['BTC/USDT', 'ETH/USDT']
 
 print(f"Exchanges: {exchanges}")
