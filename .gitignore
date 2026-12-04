@@ -7,3 +7,12 @@ data/
 .DS_Store
 *.pkl
 .ipynb_checkpoints/
+
+# Secrets hygiene
+.env.*
+!.env.example
+*.pem
+*.key
+credentials
+credentials.*
+*credentials*.json
